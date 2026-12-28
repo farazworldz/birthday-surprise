@@ -708,43 +708,49 @@
       }
     }
 
-    const overlay = document.getElementById('overlay');
-    if (overlay) overlay.classList.add('hidden');
-
-    const audio = document.getElementById('bg-music');
-    if (audio) audio.play().catch(() => {});
-
-    if (typeof launchCelebration === 'function') {
+    function openSurprise() {
+      const overlay = document.getElementById("overlay");
+      if (overlay) overlay.classList.add("hidden");
+      const audio = document.getElementById("bg-music");
+      if (audio) audio.play().catch(() => {});
       launchCelebration();
     }
-  }
 
-  function toggleMusic() {
-    const audio = document.getElementById('bg-music');
-    const btn = document.getElementById('music-toggle');
-    if (!audio) return;
-    if (audio.paused) {
-      audio.play().catch(() => {});
-      if (btn) btn.textContent = 'Music: On';
-    } else {
-      audio.pause();
-      if (btn) btn.textContent = 'Music: Off';
+    function toggleMusic() {
+      const audio = document.getElementById("bg-music");
+      const btn = document.getElementById("music-toggle");
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        if (btn) btn.textContent = "Music: On";
+      } else {
+        audio.pause();
+        if (btn) btn.textContent = "Music: Off";
+      }
     }
-  }
 
-  function openLightbox(src) {
-    const lb = document.getElementById('lightbox');
-    const img = lb ? lb.querySelector('img') : null;
-    if (lb && img && src) {
-      img.src = src;
-      lb.classList.add('active');
+    function showNote(index, btn) {
+      const noteEl = document.getElementById("day-note");
+      if (noteEl && notes[index] !== undefined) {
+        noteEl.textContent = notes[index];
+      }
+      document.querySelectorAll(".day-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
     }
-  }
 
-  function closeLightbox() {
-    const lb = document.getElementById('lightbox');
-    if (lb) lb.classList.remove('active');
-  }
-</script>
+    function openLightboxSrc(src) {
+      const lb = document.getElementById("lightbox");
+      const img = lb ? lb.querySelector("img") : null;
+      if (lb && img && src) {
+        img.src = src;
+        lb.classList.add("open");
+      }
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox");
+      if (lb) lb.classList.remove("open");
+    }
+  </script>
 </body>
 </html>
