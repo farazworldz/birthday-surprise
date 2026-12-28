@@ -15,11 +15,7 @@
       --text-muted: #7c4760;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: Georgia, "Times New Roman", serif;
@@ -31,534 +27,212 @@
       position: relative;
     }
 
-    /* Vibrant floating pastel mesh orbs for true glassmorphism */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(55px);
-      pointer-events: none;
-      z-index: 0;
-    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(55px); pointer-events: none; z-index: 0; }
+    .orb-1 { width: 340px; height: 340px; background: rgba(255, 117, 173, 0.58); top: -80px; left: -80px; }
+    .orb-2 { width: 300px; height: 300px; background: rgba(255, 182, 210, 0.85); top: 18%; right: -90px; }
+    .orb-3 { width: 360px; height: 360px; background: rgba(226, 152, 255, 0.42); top: 48%; left: -110px; }
+    .orb-4 { width: 320px; height: 320px; background: rgba(255, 138, 185, 0.52); bottom: -60px; right: -60px; }
 
-    .orb-1 {
-      width: 340px;
-      height: 340px;
-      background: rgba(255, 117, 173, 0.58);
-      top: -80px;
-      left: -80px;
-    }
+    #celebration-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 900; }
 
-    .orb-2 {
-      width: 300px;
-      height: 300px;
-      background: rgba(255, 182, 210, 0.85);
-      top: 18%;
-      right: -90px;
-    }
-
-    .orb-3 {
-      width: 360px;
-      height: 360px;
-      background: rgba(226, 152, 255, 0.42);
-      top: 48%;
-      left: -110px;
-    }
-
-    .orb-4 {
-      width: 320px;
-      height: 320px;
-      background: rgba(255, 138, 185, 0.52);
-      bottom: -60px;
-      right: -60px;
-    }
-
-    /* Celebration Layer */
-    #celebration-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 900;
-    }
-
-    /* Aesthetic Glass Toast Pop-Up */
     #surprise-toast {
-      position: fixed;
-      top: -100px;
-      left: 50%;
-      transform: translateX(-50%);
+      position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 224, 238, 0.62));
-      backdrop-filter: blur(22px) saturate(170%);
-      -webkit-backdrop-filter: blur(22px) saturate(170%);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      color: #4f1c34;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-family: sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92); color: #4f1c34;
+      padding: 12px 24px; border-radius: 999px; font-family: sans-serif; font-size: 0.88rem;
+      font-weight: 600; letter-spacing: 0.04em;
       box-shadow: 0 12px 32px rgba(184, 50, 106, 0.22), inset 0 1px 1px #fff;
-      z-index: 950;
-      white-space: nowrap;
+      z-index: 950; white-space: nowrap;
       transition: top 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-      opacity: 0;
-      pointer-events: none;
+      opacity: 0; pointer-events: none;
     }
+    #surprise-toast.show { top: 22px; opacity: 1; }
 
-    #surprise-toast.show {
-      top: 22px;
-      opacity: 1;
-    }
-
-    /* Glossy Pastel Balloons */
     .balloon {
-      position: absolute;
-      bottom: -120px;
-      width: 48px;
-      height: 60px;
-      border-radius: 50% 50% 48% 48%;
-      opacity: 0.9;
-      box-shadow:
-        inset -6px -8px 14px rgba(0, 0, 0, 0.08),
-        inset 6px 8px 12px rgba(255, 255, 255, 0.55);
+      position: absolute; bottom: -120px; width: 48px; height: 60px;
+      border-radius: 50% 50% 48% 48%; opacity: 0.9;
+      box-shadow: inset -6px -8px 14px rgba(0,0,0,0.08), inset 6px 8px 12px rgba(255,255,255,0.55);
       animation: floatUp linear forwards;
     }
-
     .balloon::before {
-      content: "";
-      position: absolute;
-      bottom: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      border-left: 5px solid transparent;
-      border-right: 5px solid transparent;
-      border-bottom: 7px solid inherit;
+      content: ""; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+      border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 7px solid inherit;
     }
-
     .balloon::after {
-      content: "";
-      position: absolute;
-      bottom: -48px;
-      left: 50%;
-      width: 1px;
-      height: 44px;
-      background: rgba(124, 71, 96, 0.35);
-      transform: translateX(-50%);
+      content: ""; position: absolute; bottom: -48px; left: 50%; width: 1px; height: 44px;
+      background: rgba(124, 71, 96, 0.35); transform: translateX(-50%);
     }
-
     @keyframes floatUp {
-      0% {
-        transform: translateY(0) translateX(0) rotate(0deg);
-        opacity: 0.95;
-      }
-      50% {
-        transform: translateY(-55vh) translateX(22px) rotate(6deg);
-      }
-      100% {
-        transform: translateY(-120vh) translateX(-18px) rotate(-6deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.95; }
+      50% { transform: translateY(-55vh) translateX(22px) rotate(6deg); }
+      100% { transform: translateY(-120vh) translateX(-18px) rotate(-6deg); opacity: 0; }
     }
 
-    /* Soft Floating Hearts & Sparkles */
     .float-heart {
-      position: absolute;
-      bottom: -60px;
-      font-size: 22px;
+      position: absolute; bottom: -60px; font-size: 22px;
       filter: drop-shadow(0 4px 10px rgba(219, 79, 136, 0.28));
-      animation: heartFloat linear forwards;
-      user-select: none;
+      animation: heartFloat linear forwards; user-select: none;
     }
-
     @keyframes heartFloat {
-      0% {
-        transform: translateY(0) translateX(0) scale(0.7) rotate(-8deg);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.95;
-      }
-      50% {
-        transform: translateY(-52vh) translateX(18px) scale(1.1) rotate(8deg);
-      }
-      100% {
-        transform: translateY(-115vh) translateX(-14px) scale(0.9) rotate(-10deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) translateX(0) scale(0.7) rotate(-8deg); opacity: 0; }
+      12% { opacity: 0.95; }
+      50% { transform: translateY(-52vh) translateX(18px) scale(1.1) rotate(8deg); }
+      100% { transform: translateY(-115vh) translateX(-14px) scale(0.9) rotate(-10deg); opacity: 0; }
     }
 
-    /* Center Pop Burst (Hearts + Sparkles) */
     .burst-particle {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      font-size: 18px;
-      pointer-events: none;
-      z-index: 960;
+      position: fixed; top: 50%; left: 50%; font-size: 18px; pointer-events: none; z-index: 960;
       animation: burstOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-
     @keyframes burstOut {
-      0% {
-        transform: translate(-50%, -50%) scale(0.4);
-        opacity: 1;
-      }
-      100% {
-        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
-        opacity: 0;
-      }
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot)); opacity: 0; }
     }
-
-    /* Overlay Intro */
-    #overlay {
-      position: fixed;
-      inset: 0;
+        #overlay {
+      position: fixed; inset: 0;
       background: linear-gradient(145deg, rgba(255, 240, 247, 0.78), rgba(250, 208, 227, 0.84));
-      backdrop-filter: blur(26px) saturate(160%);
-      -webkit-backdrop-filter: blur(26px) saturate(160%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      z-index: 999;
-      padding: 24px;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      backdrop-filter: blur(26px) saturate(160%); -webkit-backdrop-filter: blur(26px) saturate(160%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; z-index: 999; padding: 24px; transition: opacity 0.8s ease, visibility 0.8s ease;
     }
-
-    #overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    #overlay .date-tag {
-      font-family: sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.22em;
-      color: var(--pink-accent);
-      text-transform: uppercase;
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-
-    #overlay h1 {
-      font-size: 2.2rem;
-      color: var(--pink-deep);
-      margin-bottom: 10px;
-      font-weight: normal;
-    }
-
-    #overlay p {
-      color: var(--text-muted);
-      font-style: italic;
-      margin-bottom: 28px;
-      max-width: 320px;
-    }
+    #overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    #overlay .date-tag { font-family: sans-serif; font-size: 0.78rem; letter-spacing: 0.22em; color: var(--pink-accent); text-transform: uppercase; margin-bottom: 14px; font-weight: 600; }
+    #overlay h1 { font-size: 2.2rem; color: var(--pink-deep); margin-bottom: 10px; font-weight: normal; }
+    #overlay p { color: var(--text-muted); font-style: italic; margin-bottom: 28px; max-width: 320px; }
 
     .open-btn {
-      background: linear-gradient(135deg, #f472a4, #db4f88);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      padding: 14px 36px;
-      border-radius: 999px;
-      font-family: sans-serif;
-      font-size: 0.92rem;
-      font-weight: bold;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow:
-        0 10px 28px rgba(219, 79, 136, 0.35),
-        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      background: linear-gradient(135deg, #f472a4, #db4f88); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.75); padding: 14px 36px; border-radius: 999px;
+      font-family: sans-serif; font-size: 0.92rem; font-weight: bold; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(219, 79, 136, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.55);
       transition: transform 0.2s ease;
     }
+    .open-btn:active { transform: scale(0.96); }
 
-    .open-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* Main Container */
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 36px 20px 72px;
-      text-align: center;
-    }
-
-    .top-date {
-      font-family: sans-serif;
-      font-size: 0.76rem;
-      letter-spacing: 0.24em;
-      color: var(--pink-accent);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      font-weight: 700;
-    }
-
-    .hero-title {
-      font-size: 2.6rem;
-      line-height: 1.15;
-      color: var(--pink-deep);
-      text-shadow: 0 2px 16px rgba(255, 255, 255, 0.85);
-      margin-bottom: 10px;
-      font-weight: normal;
-    }
-
-    .hero-sub {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .dear-label {
-      font-size: 1.45rem;
-      font-style: italic;
-      color: var(--pink-accent);
-      margin: 10px 0 18px;
-    }
-
+    .container { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 36px 20px 104px; text-align: center; }
+    .top-date { font-family: sans-serif; font-size: 0.76rem; letter-spacing: 0.24em; color: var(--pink-accent); text-transform: uppercase; margin-bottom: 16px; font-weight: 700; }
+    .hero-title { font-size: 2.6rem; line-height: 1.15; color: var(--pink-deep); text-shadow: 0 2px 16px rgba(255, 255, 255, 0.85); margin-bottom: 10px; font-weight: normal; }
+    .hero-sub { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 8px; }
+    .dear-label { font-size: 1.45rem; font-style: italic; color: var(--pink-accent); margin: 10px 0 18px; }
     .to-badge {
-      display: inline-block;
-      font-family: sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--pink-deep);
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border-top: 1px solid var(--glass-border);
-      border-left: 1px solid var(--glass-border);
-      border-right: 1px solid var(--glass-border-soft);
-      border-bottom: 1px solid var(--glass-border-soft);
-      border-radius: 999px;
-      padding: 9px 22px;
-      margin-bottom: 14px;
-      box-shadow:
-        0 8px 24px rgba(184, 50, 106, 0.14),
-        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      display: inline-block; font-family: sans-serif; font-size: 0.78rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--pink-deep); background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-top: 1px solid var(--glass-border); border-left: 1px solid var(--glass-border);
+      border-right: 1px solid var(--glass-border-soft); border-bottom: 1px solid var(--glass-border-soft);
+      border-radius: 999px; padding: 9px 22px; margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(184, 50, 106, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
     }
 
-    .forever-line {
-      font-size: 1.05rem;
-      font-style: italic;
-      color: var(--text-muted);
-      margin-bottom: 30px;
-    }
-
-    /* Section Labels */
-    .section-label {
-      font-family: sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--pink-accent);
-      margin: 38px 0 14px;
-      font-weight: 700;
-    }
-
-    /* True Frosted Glass Panel */
+    .section-label { font-family: sans-serif; font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pink-accent); margin: 38px 0 14px; font-weight: 700; }
     .glass-panel {
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.42) 0%,
-        rgba(255, 255, 255, 0.22) 100%
-      );
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
-      border-top: 1.5px solid rgba(255, 255, 255, 0.85);
-      border-left: 1.5px solid rgba(255, 255, 255, 0.85);
-      border-right: 1px solid rgba(255, 255, 255, 0.35);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 24px;
-      box-shadow:
-        0 14px 36px rgba(184, 50, 106, 0.15),
-        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.22) 100%);
+      backdrop-filter: blur(24px) saturate(165%); -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.85); border-left: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-right: 1px solid rgba(255, 255, 255, 0.35); border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 24px; box-shadow: 0 14px 36px rgba(184, 50, 106, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.95);
     }
 
-    /* Interactive Days */
-    .days-wrap {
-      padding: 22px 16px;
-      margin-bottom: 20px;
-    }
-
-    .days-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    .days-wrap { padding: 22px 16px; margin-bottom: 20px; }
+    .days-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
     .day-btn {
-      background: rgba(255, 255, 255, 0.38);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      color: var(--pink-deep);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-family: sans-serif;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 3px 10px rgba(184, 50, 106, 0.08);
+      background: rgba(255, 255, 255, 0.38); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.78); color: var(--pink-deep); padding: 8px 15px;
+      border-radius: 999px; font-family: sans-serif; font-size: 0.85rem; cursor: pointer;
+      transition: all 0.2s ease; box-shadow: 0 3px 10px rgba(184, 50, 106, 0.08);
     }
-
     .day-btn.active {
-      background: linear-gradient(135deg, #f472a4, #db4f88);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.85);
-      font-weight: bold;
-      box-shadow:
-        0 6px 18px rgba(219, 79, 136, 0.35),
-        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      background: linear-gradient(135deg, #f472a4, #db4f88); color: #fff;
+      border-color: rgba(255, 255, 255, 0.85); font-weight: bold;
+      box-shadow: 0 6px 18px rgba(219, 79, 136, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
     }
+    #day-note { font-style: italic; color: var(--pink-deep); min-height: 28px; font-size: 1.02rem; }
 
-    #day-note {
-      font-style: italic;
-      color: var(--pink-deep);
-      min-height: 28px;
-      font-size: 1.02rem;
-    }
+    .photo-card { padding: 12px; margin-bottom: 16px; }
+    .photo-card img { width: 100%; height: auto; border-radius: 16px; display: block; cursor: zoom-in; box-shadow: 0 6px 20px rgba(79, 28, 52, 0.08); }
+    .zoom-hint { font-family: sans-serif; font-size: 0.72rem; color: var(--text-muted); margin-top: 8px; letter-spacing: 0.06em; }
 
-    /* Photos */
-    .photo-card {
-      padding: 12px;
-      margin-bottom: 16px;
-    }
+    .shayari-wrap { padding: 28px 20px; text-align: center; font-style: italic; line-height: 1.95; color: var(--pink-deep); margin: 14px auto 30px; }
+    .shayari-wrap p { margin-bottom: 18px; }
+    .shayari-wrap p:last-child { margin-bottom: 0; }
 
-    .photo-card img {
-      width: 100%;
-      height: auto;
-      border-radius: 16px;
-      display: block;
-      cursor: zoom-in;
-      box-shadow: 0 6px 20px rgba(79, 28, 52, 0.08);
-    }
-
-    .zoom-hint {
-      font-family: sans-serif;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 8px;
-      letter-spacing: 0.06em;
-    }
-
-    /* Shayari */
-    .shayari-wrap {
-      padding: 28px 20px;
-      text-align: center;
-      font-style: italic;
-      line-height: 1.95;
-      color: var(--pink-deep);
-      margin: 14px auto 30px;
-    }
-
-    .shayari-wrap p {
-      margin-bottom: 18px;
-    }
-
-    .shayari-wrap p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Replay Celebration Button */
     .celebrate-btn {
-      background: rgba(255, 255, 255, 0.45);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      color: var(--pink-deep);
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-family: sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      margin-top: 10px;
-      box-shadow: 0 6px 18px rgba(184, 50, 106, 0.14);
+      background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85); color: var(--pink-deep); padding: 10px 22px;
+      border-radius: 999px; font-family: sans-serif; font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.06em; cursor: pointer; margin-top: 10px; box-shadow: 0 6px 18px rgba(184, 50, 106, 0.14);
     }
+    .footer { font-family: sans-serif; font-size: 0.78rem; letter-spacing: 0.14em; color: var(--text-muted); margin-top: 34px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.65); }
 
-    /* Footer */
-    .footer {
-      font-family: sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      margin-top: 34px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.65);
+    .modal-popup {
+      position: fixed; inset: 0; background: rgba(79, 28, 52, 0.38);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 1100;
     }
+    .modal-popup.show { display: flex; }
+    .modal-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 224, 238, 0.88));
+      border: 1.5px solid rgba(255, 255, 255, 0.95); border-radius: 26px; padding: 26px 22px;
+      text-align: center; max-width: 330px; width: 100%; box-shadow: 0 18px 40px rgba(184, 50, 106, 0.28);
+    }
+    .modal-card h3 { font-size: 1.35rem; color: var(--pink-deep); margin-bottom: 8px; font-weight: normal; }
+    .modal-card p { font-family: sans-serif; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
+    #letter-pass-input {
+      width: 100%; padding: 12px 16px; border-radius: 999px; border: 1.5px solid #f472a4;
+      background: rgba(255, 255, 255, 0.9); text-align: center; font-size: 1rem; color: var(--pink-deep);
+      outline: none; margin-bottom: 10px;
+    }
+    #pass-error { color: #c92a2a; font-family: sans-serif; font-size: 0.82rem; min-height: 18px; margin-bottom: 10px; }
+    #letter-unlocked { display: none; }
 
-    /* Music Toggle */
     #music-toggle {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: rgba(255, 255, 255, 0.42);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      color: var(--pink-deep);
-      border-top: 1px solid rgba(255, 255, 255, 0.9);
-      border-left: 1px solid rgba(255, 255, 255, 0.9);
-      border-right: 1px solid rgba(255, 255, 255, 0.4);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-family: sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      z-index: 500;
-      box-shadow: 0 8px 22px rgba(184, 50, 106, 0.16);
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 420px; background: linear-gradient(135deg, #f472a4, #db4f88);
+      color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.85); padding: 15px 20px;
+      border-radius: 999px; font-family: sans-serif; font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.05em; cursor: pointer; z-index: 500; box-shadow: 0 10px 26px rgba(219, 79, 136, 0.38);
     }
 
-    /* Lightbox */
     #lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(255, 232, 242, 0.75);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 1000;
-      cursor: zoom-out;
+      position: fixed; inset: 0; background: rgba(255, 232, 242, 0.75);
+      backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 1000; cursor: zoom-out;
     }
-
-    #lightbox.open {
-      display: flex;
-    }
-
-    #lightbox img {
-      max-width: 100%;
-      max-height: 92vh;
-      border-radius: 14px;
-      box-shadow: 0 14px 40px rgba(184, 50, 106, 0.25);
-    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 100%; max-height: 92vh; border-radius: 14px; box-shadow: 0 14px 40px rgba(184, 50, 106, 0.25); }
   </style>
 </head>
 <body>
-
-  <!-- Floating Mesh Orbs -->
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
   <div class="orb orb-4"></div>
 
-  <!-- Balloons, Hearts & Toast Layer -->
   <div id="celebration-layer"></div>
   <div id="surprise-toast">Happy Birthday Sweetie Pie 💗</div>
 
-  <!-- Intro Overlay -->
+  <div id="volume-popup" class="modal-popup">
+    <div class="modal-card">
+      <h3>Turn the volume up 🔊</h3>
+      <p>Make sure your sound is on for the birthday surprise!</p>
+      <button class="open-btn" onclick="closeVolumePopup()">Got it 💗</button>
+    </div>
+  </div>
+
+  <div id="password-popup" class="modal-popup">
+    <div class="modal-card">
+      <h3>Secret Letter 🔒</h3>
+      <p>Enter the password to unlock<br><strong>Hint: ____ Pie</strong></p>
+      <input id="letter-pass-input" type="text" placeholder="Type password..." />
+      <div id="pass-error"></div>
+      <button class="open-btn" onclick="checkLetterPassword()">Unlock 💗</button>
+      <br><br>
+      <button class="celebrate-btn" onclick="closePasswordPopup()">Cancel</button>
+    </div>
+  </div>
+
   <div id="overlay">
     <div class="date-tag">December 29 • 12:00 AM</div>
     <h1>Happy Birthday<br>Sweetie Pie</h1>
@@ -566,20 +240,16 @@
     <button class="open-btn" onclick="openSurprise()">Open Surprise</button>
   </div>
 
-  <!-- Audio -->
   <audio id="bg-music" src="song.mp3" loop></audio>
   <button id="music-toggle" onclick="toggleMusic()">🔊 Music: On (Tap to Mute)</button>
 
-
-  <!-- Main Content -->
   <div class="container">
     <div class="top-date">December 29 • 12:00 AM</div>
     <h1 class="hero-title">HAPPY BIRTHDAY<br>SWEETIE PIE</h1>
     <p class="hero-sub">the wait is officially over... tonight is all about you 💗</p>
     <div class="dear-label">Mine Dearest</div>
     <div class="to-badge">to minee Adooorable Maasha Billiew</div>
-    
-    <!-- Interactive Days -->
+
     <div class="section-label">Always Yours</div>
     <div class="days-wrap glass-panel">
       <div class="days-grid">
@@ -595,63 +265,39 @@
       <div id="day-note">Today is all about celebrating you and your smile.</div>
     </div>
 
-    <!-- 2027 Calendar -->
     <div class="section-label">Your 2027 Calendar</div>
     <div class="photo-card glass-panel">
       <img src="calendar.png" alt="2027 Calendar" onclick="openLightboxSrc('calendar.png')" />
       <div class="zoom-hint">Tap to view full size</div>
     </div>
 
-    <!-- Handwritten Note
-<div class="section-label">A Note For You</div>
-<div class="photo-card glass-panel">
-  <img src="letter.jpg" alt="Handwritten Note" onclick="openLightboxSrc('letter.jpg')" />
-  <div class="zoom-hint">Tap to view full size</div>
-</div>
--->
-    <!-- Handwritten Note -->
-    <div class="section-label">A Note For You</div>
-    <div class="photo-card glass-panel">
+    <div class="section-label">One Last Surprise</div>
+    <div id="letter-locked" class="days-wrap glass-panel">
+      <p style="font-style: italic; margin-bottom: 16px;">There's a handwritten note waiting for you... ready to unlock it?</p>
+      <button class="open-btn" onclick="openPasswordPopup()">Tap to Unlock Letter 🔒</button>
+    </div>
+    <div id="letter-unlocked" class="photo-card glass-panel">
       <img src="letter.jpg" alt="Handwritten Note" onclick="openLightboxSrc('letter.jpg')" />
       <div class="zoom-hint">Tap to view full size</div>
     </div>
 
-    <!-- Shayari -->
     <div class="section-label">For You</div>
     <section class="shayari-wrap glass-panel">
-      <p>
-        Suna hai log use aankh bhar ke dekhte hain,<br>
-        So uske shahr mein hmmbe kuch din thahar ke dekhte hain...
-      </p>
-      <p>
-        Suna hai bole to baaton se phool jhadte hain,<br>
-        Yeh baat hai to chalo baat kar ke dekhte hain...
-      </p>
-      <p>
-        Suna hai din ko use titliyaan sataati hain,<br>
-        Suna hai raat ko jugnu thahar ke dekhte hain...
-      </p>
-      <p>
-        Kahaaniyan hi sahi sab mubalighe hi sahi,<br>
-        Agar woh khwaab hai taabeer kar ke dekhte hain...
-      </p>
-      <p>
-        Ab uske shahr mein thahrein ke kooch kar jaayein,<br>
-        'Faraz' aao sitaare safar ke dekhte hain...
-      </p>
+      <p>Suna hai log use aankh bhar ke dekhte hain,<br>So uske shahr mein hmmbe kuch din thahar ke dekhte hain...</p>
+      <p>Suna hai bole to baaton se phool jhadte hain,<br>Yeh baat hai to chalo baat kar ke dekhte hain...</p>
+      <p>Suna hai din ko use titliyaan sataati hain,<br>Suna hai raat ko jugnu thahar ke dekhte hain...</p>
+      <p>Kahaaniyan hi sahi sab mubalighe hi sahi,<br>Agar woh khwaab hai taabeer kar ke dekhte hain...</p>
+      <p>Ab uske shahr mein thahrein ke kooch kar jaayein,<br>'Faraz' aao sitaare safar ke dekhte hain...</p>
     </section>
 
     <button class="celebrate-btn" onclick="launchCelebration()">Replay Balloons &amp; Hearts 💗</button>
-
     <div class="footer">29 . 12 . 2026 • 12:00 AM • Made with love</div>
   </div>
 
-  <!-- Lightbox -->
   <div id="lightbox" onclick="closeLightbox()">
     <img src="" alt="Full view" />
   </div>
-
-  <script>
+    <script>
     const notes = [
       "Today is all about celebrating you and your smile.",
       "Tomorrow, I'll still be cheering for every little dream of yours.",
@@ -662,19 +308,15 @@
       "Same warmth, same care, same quiet patience.",
       "Aaj, Kll, Prsu, Srsu, Nrsu, Jrsu, Mrsu, Brsu... always yours."
     ];
-
     const colors = ["#ff7ab6", "#ffb3d1", "#e599f7", "#ffd8a8", "#ffc9de", "#f472a4"];
     const symbols = ["💗", "💖", "💕", "✨", "🌸", "🤍"];
 
     function launchCelebration() {
       const layer = document.getElementById("celebration-layer");
-
-      // 1. Aesthetic glass toast pop-up from top
       const toast = document.getElementById("surprise-toast");
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 4200);
 
-      // 2. Center radial burst of hearts & sparkles
       for (let i = 0; i < 28; i++) {
         const p = document.createElement("div");
         p.className = "burst-particle";
@@ -689,7 +331,6 @@
         setTimeout(() => p.remove(), 1200);
       }
 
-      // 3. Soft floating glossy pastel balloons
       for (let i = 0; i < 12; i++) {
         const b = document.createElement("div");
         b.className = "balloon";
@@ -701,13 +342,12 @@
         setTimeout(() => b.remove(), 9500);
       }
 
-      // 4. Gently rising hearts & petals
       for (let i = 0; i < 24; i++) {
         const h = document.createElement("div");
         h.className = "float-heart";
         h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
         h.style.left = Math.random() * 96 + "vw";
-                h.style.fontSize = (16 + Math.random() * 14) + "px";
+        h.style.fontSize = (16 + Math.random() * 14) + "px";
         h.style.animationDuration = (5 + Math.random() * 4) + "s";
         h.style.animationDelay = (Math.random() * 2) + "s";
         layer.appendChild(h);
@@ -716,11 +356,39 @@
     }
 
     function openSurprise() {
-      const overlay = document.getElementById("overlay");
-      if (overlay) overlay.classList.add("hidden");
+      const audio = document.getElementById("bg-music");
+      if (audio) { audio.volume = 1.0; audio.play().catch(() => {}); }
+      document.getElementById("volume-popup")?.classList.add("show");
+    }
+
+    function closeVolumePopup() {
+      document.getElementById("volume-popup")?.classList.remove("show");
+      document.getElementById("overlay")?.classList.add("hidden");
       const audio = document.getElementById("bg-music");
       if (audio) audio.play().catch(() => {});
       launchCelebration();
+    }
+
+    function openPasswordPopup() {
+      document.getElementById("pass-error").textContent = "";
+      document.getElementById("letter-pass-input").value = "";
+      document.getElementById("password-popup")?.classList.add("show");
+    }
+
+    function closePasswordPopup() {
+      document.getElementById("password-popup")?.classList.remove("show");
+    }
+
+    function checkLetterPassword() {
+      const val = document.getElementById("letter-pass-input").value.trim().toLowerCase();
+      if (val === "sweetie pie") {
+        closePasswordPopup();
+        document.getElementById("letter-locked").style.display = "none";
+        document.getElementById("letter-unlocked").style.display = "block";
+        launchCelebration();
+      } else {
+        document.getElementById("pass-error").textContent = "Oops! Try again (Hint: ____ Pie)";
+      }
     }
 
     function toggleMusic() {
@@ -729,18 +397,16 @@
       if (!audio) return;
       if (audio.paused) {
         audio.play().catch(() => {});
-        if (btn) btn.textContent = "Music: On";
+        if (btn) btn.textContent = "🔊 Music: On (Tap to Mute)";
       } else {
         audio.pause();
-        if (btn) btn.textContent = "Music: Off";
+        if (btn) btn.textContent = "🔇 Music: Off (Tap to Play)";
       }
     }
 
     function showNote(index, btn) {
       const noteEl = document.getElementById("day-note");
-      if (noteEl && notes[index] !== undefined) {
-        noteEl.textContent = notes[index];
-      }
+      if (noteEl && notes[index] !== undefined) noteEl.textContent = notes[index];
       document.querySelectorAll(".day-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
     }
@@ -748,15 +414,11 @@
     function openLightboxSrc(src) {
       const lb = document.getElementById("lightbox");
       const img = lb ? lb.querySelector("img") : null;
-      if (lb && img && src) {
-        img.src = src;
-        lb.classList.add("open");
-      }
+      if (lb && img && src) { img.src = src; lb.classList.add("open"); }
     }
 
     function closeLightbox() {
-      const lb = document.getElementById("lightbox");
-      if (lb) lb.classList.remove("open");
+      document.getElementById("lightbox")?.classList.remove("open");
     }
   </script>
 </body>
